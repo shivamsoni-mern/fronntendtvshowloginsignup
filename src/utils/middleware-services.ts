@@ -7,7 +7,7 @@ export const clearAuthCookies = (response: NextResponse) => {
 };
 
 export function isProtectedRoute(path: string): boolean {
-  return path.startsWith("/home");
+  return path.startsWith("/home") || path.startsWith("/show");
 }
 
 export function decodeJWT(token: string) {

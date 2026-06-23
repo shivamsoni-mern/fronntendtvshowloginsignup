@@ -1,29 +1,23 @@
 import axios from "axios";
-import { TVShow, SearchResult, Episode } from "@/lib/types";
-
-const TVMAZE_API_BASE_URL = process.env.NEXT_PUBLIC_TVMAZE_API_URL || "https://api.tvmaze.com";
+import config from "@/utils/config";
+import { TVShow, SearchResult, Episode } from "@/types/tvShowType";
 
 const tvMazeClient = axios.create({
-  baseURL: TVMAZE_API_BASE_URL,
+  baseURL: config.TVMAZE_API_URL,
 });
 
-export const getDefaultShows = async (searchTerm: string = "girls"): Promise<SearchResult[]> => {
+export const getAllShows = async (): Promise<TVShow[]> => {
   try {
-    const response = await tvMazeClient.get("/search/shows", {
-      params: { q: searchTerm },
-    });
+    const response = await tvMazeClient.get("/shows");
     return response.data || [];
   } catch (error) {
-    console.error("Error fetching default shows:", error);
+    console.error("Error fetching all shows:", error);
     return [];
   }
 };
 
 export const searchShows = async (query: string): Promise<SearchResult[]> => {
-  if (!query.trim()) {
-    return [];
-  }
-
+  if (!query.trim()) return [];
   try {
     const response = await tvMazeClient.get("/search/shows", {
       params: { q: query },
