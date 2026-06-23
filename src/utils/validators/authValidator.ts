@@ -5,7 +5,7 @@ export const createAuthValidator = () =>
     validators: {
       strongPassword: {
         message: "Password must be at least 6 characters.",
-        rule: (val: string) => val && val.length >= 6,
+        rule: (val: any) => val && val.length >= 6,
       },
     },
   });
